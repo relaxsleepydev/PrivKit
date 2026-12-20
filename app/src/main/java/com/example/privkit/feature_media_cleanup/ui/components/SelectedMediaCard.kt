@@ -59,7 +59,7 @@ fun SelectedMediaCard(
 }
 
 @Composable
-private fun PickMediaButton(
+fun PickMediaButton(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -84,7 +84,7 @@ private fun PickMediaButton(
 }
 
 @Composable
-private fun DetailRow(
+fun DetailRow(
     label: String,
     value: String
 ) {
@@ -107,7 +107,7 @@ private fun DetailRow(
 }
 
 @Composable
-private fun ActionButtonsRow(
+fun ActionButtonsRow(
     onPickedMediaClick: () -> Unit,
     onClearClick: () -> Unit
 ) {

@@ -13,7 +13,21 @@ import com.example.privkit.ui.theme.PrivKitTheme
     showBackground = true
 )
 @Composable
-private fun MediaCleanerSelectedPreview() {
+fun MediaCleanerIdlePreview() {
+    PrivKitTheme {
+        MediaCleanerScreen(
+            uiState = MediaCleanerUiState.Idle,
+            onPickMediaClick = { },
+            onClearClick = { }
+        )
+    }
+}
+
+@Preview(
+    showBackground = true
+)
+@Composable
+fun MediaCleanerSelectedPreview() {
     PrivKitTheme {
         MediaCleanerScreen(
             uiState = MediaCleanerUiState.Selected(
@@ -31,6 +45,20 @@ private fun MediaCleanerSelectedPreview() {
             onClearClick = { }
         )
     }
+}
 
-
+@Preview(
+    showBackground = true
+)
+@Composable
+fun MediaCleanerErrorPreview() {
+    PrivKitTheme {
+        MediaCleanerScreen(
+            uiState = MediaCleanerUiState.Error(
+                message = "Permission to read this file is no longer available."
+            ),
+            onPickMediaClick = { },
+            onClearClick = { }
+        )
+    }
 }
