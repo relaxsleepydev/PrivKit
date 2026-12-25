@@ -24,6 +24,7 @@ import com.example.privkit.feature_media_cleanup.ui.components.MediaCleanerTopBa
 import com.example.privkit.feature_media_cleanup.ui.components.PickMediaButton
 import com.example.privkit.feature_media_cleanup.ui.components.PrivacyGuaranteeCard
 import com.example.privkit.feature_media_cleanup.ui.components.SelectedMediaCard
+import com.example.privkit.feature_media_cleanup.ui.screens.MetaDataInspector.MetaDataInspectorCard
 import com.example.privkit.feature_media_cleanup.ui.uiState.MediaCleanerUiState
 
 @Composable
@@ -77,6 +78,7 @@ fun MediaCleanerScreen(
 
                 is MediaCleanerUiState.Selected -> {
                     SelectedMediaCard(media = uiState.media)
+                    MetaDataInspectorCard(inspection = uiState.inspection)
                     ActionButtonsRow(
                         onClearClick = onClearClick,
                         onPickedMediaClick = onPickMediaClick
@@ -88,6 +90,9 @@ fun MediaCleanerScreen(
                     val previous = uiState.previousMedia
                     if(previous != null) {
                         SelectedMediaCard(media = previous)
+                        uiState.previousInspection?.let { previousInspection ->
+                            MetaDataInspectorCard(inspection = previousInspection)
+                        }
                         ActionButtonsRow(
                             onPickedMediaClick = onPickMediaClick,
                             onClearClick = onClearClick
